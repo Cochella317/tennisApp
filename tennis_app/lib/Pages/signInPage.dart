@@ -23,7 +23,7 @@ class _SignInPageState extends State<SignInPage>{
     return Scaffold(
       body: Center(
         child: SizedBox(
-          width: 1000, 
+          width: 780, 
           child: Column(
             children: [
                 Container(
@@ -193,9 +193,7 @@ class _SignInPageState extends State<SignInPage>{
                                   ),
                               ]
                           ),
-          
-          
-          
+
                           SizedBox(
                             width: double.infinity,
                             height: 50,
@@ -228,11 +226,7 @@ class _SignInPageState extends State<SignInPage>{
                               )
                             ),
                           ),
-          
-          
-          
-                          
-          
+        
                         ],
                       ),
           

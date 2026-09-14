@@ -20,11 +20,21 @@ const createMatch = (opponentFirstName, opponentLastName, date,
             unforcedErrors, winners, aces, userId, rating, whatWentWell, 
             whatToImprove, notes], 
             callback
-        ); 
-        
+        );  
 
     };
 
-    module.exports = {
-    createMatch
+
+//finds all the matches for one user in db
+const findMatches = (userId, callback) => {
+    const sql = `SELECT * FROM tennis_match WHERE User_ID = ? ORDER BY Date DESC`;
+
+    db.query(sql, [userId], callback); 
+}
+
+
+
+module.exports = {
+    createMatch, 
+    findMatches
 };

@@ -35,7 +35,7 @@ class _AddMatchDetailsNextState extends State<AddMatchDetailsNext> {
       body: Center(
         child: SingleChildScrollView(
           child: SizedBox(
-            width: 1000, 
+            width: 780, 
             child: Column(
               children: [
                 Container(
@@ -310,7 +310,7 @@ class _AddMatchDetailsNextState extends State<AddMatchDetailsNext> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.grey[200],
                       side: BorderSide(
-                        color:  Colors.black,
+                        color:  Colors.grey,
                           width: 1.0,
                       
                       )
@@ -322,6 +322,8 @@ class _AddMatchDetailsNextState extends State<AddMatchDetailsNext> {
                     )
                   ),
                 ),
+
+                const SizedBox(height: 15),
             
               
               ],

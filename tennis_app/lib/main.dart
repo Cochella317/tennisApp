@@ -4,6 +4,7 @@ import 'package:tennis_app/Pages/homePage.dart';
 import 'package:tennis_app/Pages/registrationPage.dart';
 import 'package:tennis_app/Pages/signInPage.dart';
 import 'Pages/addMatchDetails.dart';
+import 'Pages/statsPage.dart'; 
 
 
 void main() { 
@@ -24,8 +25,9 @@ class MyApp extends StatelessWidget {
         '/': (context) => const SignInPage(title: '',), //change this 
         'homePage': (context) => const HomePage(title: '',),
         '/signInPage': (context) => const SignInPage(title: '',),
-        '/addMatchDetails': (context) => const AddMatchDetails(title: ''),
+        '/addMatchDetailsPage': (context) => const AddMatchDetails(title: ''),
         '/registrationPage': (context) => const registrationPage(title: ''),
+        '/statsPage': (context) => const StatsPage(title: ''),
         }
     );
   }

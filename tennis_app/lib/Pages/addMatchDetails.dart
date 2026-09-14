@@ -147,7 +147,7 @@ void checkInput(){
     match.opponentFirstName = opponentFirstName; 
     match.opponentLastName = opponentLastName; 
     match.matchType = selectedMatchType; 
-    match.score = score;
+    match.score = getFinalScore();
     match.firstServePercentage = firstServePercentage as double?; 
     match.unforcedErrors = unforcedErrors; 
     match.winners = winners; 
@@ -261,8 +261,7 @@ Widget buildSetRow(String label, int rowNum){
             ),
             onChanged: (value) {
               setState(() {
-                myScores[rowNum] = int.tryParse(value);
-                score = getFinalScore(); 
+                myScores[rowNum] = int.tryParse(value); 
               });
             },
           ),
@@ -306,7 +305,7 @@ Widget buildSetRow(String label, int rowNum){
         child: 
           SingleChildScrollView(
             child: SizedBox( //this fixes the size of most things on the screen
-              width: 1000, 
+              width: 780, 
               child: Column(
                 children: [
                   Container(
@@ -445,12 +444,9 @@ Widget buildSetRow(String label, int rowNum){
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-              
-                        
+
                           buildMatchTypeChips(),
-              
-              
-              
+  
                         ],
                       ),
                     ),
@@ -494,7 +490,7 @@ Widget buildSetRow(String label, int rowNum){
               
                             // Result (Win/Loss)
                           Align(
-                            alignment: AlignmentGeometry.xy(0.43, 0),
+                            alignment: Alignment.topCenter,
                             child: Container(
                               padding: EdgeInsets.symmetric(horizontal: 50, vertical: 6),
                               decoration: BoxDecoration(
@@ -833,10 +829,9 @@ Widget buildSetRow(String label, int rowNum){
                         checkInput();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.grey[200],
+                        backgroundColor: Colors.white,
                         side: BorderSide(
-                          color:  Colors.black,
-                            width: 1.0,
+                          color:  Colors.grey,
                         
                         )
                           ), 

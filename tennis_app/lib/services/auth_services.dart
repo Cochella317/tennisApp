@@ -69,7 +69,7 @@ void getToken(final response, BuildContext context) async {
       ),);
 
     if (data['token'] != null){
-      Navigator.pushNamed(context, '/addMatchDetails');
+      Navigator.pushNamed(context, 'homePage');
     }
 
 }

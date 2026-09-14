@@ -44,7 +44,7 @@ class _registrationPageState extends State<registrationPage>{
     return Scaffold(
       body: Center(
         child: SizedBox(
-          width: 1000, 
+          width: 780, 
           child: Column(
             children: [
                 Container(

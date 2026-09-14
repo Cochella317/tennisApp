@@ -61,7 +61,57 @@ Future<void> createMatch(Match match, BuildContext context) async {
       ),);
 
     if (statusCode == 201){
-        Navigator.pushNamed(context, '/registrationPage');
+        Navigator.pushNamed(context, '/homePage');
     }
+
+}
+
+Future<List<Match>> getMatches(BuildContext context) async {
+  final token = await getToken();
+
+//send request
+  final response = await http.get(
+
+      Uri.parse('http://localhost:3000/match/getMatches'),
+
+      headers: {
+          HttpHeaders.authorizationHeader: 'Bearer $token', 
+          'Content-Type': 'application/json',
+      },
+
+  ); 
+
+  //handle response 
+  List<Match> matches = []; 
+  print(response.statusCode);
+  print(response.body);
+  final data = jsonDecode(response.body);
+  int statusCode = response.statusCode;
+
+  List matchesDB = data['matches'];
+
+  if (statusCode == 200){
+    for (int i = 0; i < data['matchCount']; i++){
+      var match = Match(); 
+      match.date = DateTime.parse(matchesDB[i]['Date']); 
+      match.surface = matchesDB[i]['Surface'];
+      match.opponentFirstName = matchesDB[i]['opponentFirstName'];
+      match.opponentLastName = matchesDB[i]['opponentLastName'];
+      match.matchType = matchesDB[i]['matchType'];
+      match.score = matchesDB[i]['Score'];
+      match.winOrLoss = matchesDB[i]['Win'];
+      match.firstServePercentage = matchesDB[i]['firstServePercentage'];
+      match.unforcedErrors = matchesDB[i]['unforcedErrors'];
+      match.aces = matchesDB[i]['Aces'];
+      match.rating = matchesDB[i]['Rating'];
+      match.whatWentWell = matchesDB[i]['whatWentWell'];
+      match.whatCanImprove = matchesDB[i]['whatToImprove'];
+      match.notes = matchesDB[i]['Notes'];
+      matches.add(match); 
+
+    }
+  }
+
+  return matches; 
 
 }
