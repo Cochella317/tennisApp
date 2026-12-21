@@ -35,7 +35,7 @@ const loginUser = (req, res) => {
         }
 
         // Create token
-        const token = jwt.sign({userId: user.User_ID}, process.env.JWT_SECRET,{expiresIn: '7d'});
+        const token = jwt.sign({userId: user.User_ID, firstName: user.firstName}, process.env.JWT_SECRET, {expiresIn: '7d'});
 
         res.json({ message: 'Login sucessful', token});
     });
@@ -72,9 +72,11 @@ const registerUser = (req, res) => {
             }
 
             const user = results[0];
+            
 
             // Create token
-            const token = jwt.sign({userId: user.User_ID}, process.env.JWT_SECRET,{expiresIn: '7d'});
+            const token = jwt.sign({userId: user.User_ID, firstName: user.firstName}, process.env.JWT_SECRET,{expiresIn: '7d'});
+            
 
             res.json({ message: 'Account Created Sucessfully', token});
     

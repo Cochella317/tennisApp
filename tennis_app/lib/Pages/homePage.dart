@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/cupertino.dart';
-
+import 'package:tennis_app/services/match_services.dart';
 
 class HomePage extends StatefulWidget{
   const HomePage({super.key, required this.title});
@@ -19,7 +19,18 @@ class _HomePageState extends State<HomePage>{
   int? firstServePercentageTotal; 
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final args = ModalRoute.of(context)!.settings.arguments
+        as Map<String, dynamic>;
+
+    name = args['name'];
+  }
+
+  @override
   Widget build(BuildContext context) {
+     
     return Scaffold(
       body: Center(
         child: Container(

@@ -40,7 +40,7 @@ class _StatsPageState extends State<StatsPage>{
                 children: [
                   Container(
                   alignment: Alignment.topLeft,
-                  padding: EdgeInsets.fromLTRB(8.0, 50.0, 0, 8.0),
+                  padding: EdgeInsets.fromLTRB(100.0, 50.0, 0, 8.0),
                   child: Text("STATISTICS", 
                     style: GoogleFonts.lexend(
                       color: const Color.fromARGB(255, 0, 0, 0),
@@ -106,6 +106,12 @@ class _StatsPageState extends State<StatsPage>{
                   );
                 },
                 ),
+
+                 const SizedBox(height: 15),
+
+                 
+
+
 
 
 
